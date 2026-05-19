@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Арбитражный юрист — Взыскание убытков с застройщика</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --dark:#0D1117;--dark2:#111620;--dark3:#1C2535;
+  --cream:#F5EDD6;--cream2:#EDE5CC;--cream-light:#FAF6EE;
+  --gold:#C9952A;--gold2:#B8821F;--gold-light:#E8D5A3;
+  --white:#fff;--text:#1C1C1C;--muted:#6B6B6B;
+  --serif:'Playfair Display',Georgia,serif;
+  --sans:'Inter',sans-serif;--caps:'Montserrat',sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);--ease2:cubic-bezier(.4,0,.2,1);
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--cream-light);color:var(--text);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+/* LOADER */
+#loader{position:fixed;inset:0;z-index:9999;background:var(--dark);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;transition:opacity .7s var(--ease2),visibility .7s var(--ease2)}
+#loader.gone{opacity:0;visibility:hidden;pointer-events:none}
+.ld-eyebrow{font-family:var(--caps);font-size:9px;letter-spacing:3px;color:rgba(255,255,255,.25);text-transform:uppercase;opacity:0;animation:ldUp .5s var(--ease) .2s both}
+.ld-logo{font-family:var(--serif);font-size:24px;color:var(--white);letter-spacing:2px;opacity:0;animation:ldUp .5s var(--ease) .35s both}
+.ld-logo em{color:var(--gold);font-style:normal}
+.ld-track{width:160px;height:1px;background:rgba(255,255,255,.08);overflow:hidden;opacity:0;animation:ldUp .4s var(--ease) .5s both}
+.ld-fill{height:100%;background:linear-gradient(90deg,var(--gold2),var(--gold),var(--gold-light));transform:translateX(-100%);animation:ldFill 1.1s var(--ease) .65s both}
+@keyframes ldUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes ldFill{to{transform:translateX(0)}}
+
+/* PROGRESS */
+#progress{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--gold2),var(--gold),var(--gold-light));z-index:200;width:0%;transition:width .12s linear}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:24px 64px;background:transparent;border-bottom:1px solid transparent;transition:all .5s var(--ease2)}
+nav.sc{padding:14px 64px;background:rgba(13,17,23,.96);backdrop-filter:blur(20px);border-bottom-color:rgba(201,149,42,.15)}
+.nav-logo{font-family:var(--serif);font-size:20px;color:var(--white);letter-spacing:1px;text-decoration:none}
+.nav-logo em{color:var(--gold);font-style:normal}
+.nav-links{display:flex;gap:36px;list-style:none}
+.nav-links a{font-family:var(--caps);font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.5);text-decoration:none;transition:color .3s;position:relative}
+.nav-links a::after{content:'';position:absolute;left:0;bottom:-4px;width:0;height:1px;background:var(--gold);transition:width .35s var(--ease)}
+.nav-links a:hover{color:var(--white)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{font-family:var(--caps);font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:13px 28px;background:var(--gold);color:var(--dark);text-decoration:none;position:relative;overflow:hidden;display:inline-block;transition:box-shadow .3s,transform .3s}
+.nav-cta::before{content:'';position:absolute;inset:0;background:var(--dark);transform:translateY(101%);transition:transform .35s var(--ease)}
+.nav-cta-txt{position:relative;z-index:1;transition:color .3s}
+.nav-cta:hover::before{transform:translateY(0)}
+.nav-cta:hover .nav-cta-txt{color:var(--gold)}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(201,149,42,.3)}
+
+/* REVEAL */
+.r{opacity:0;transform:translateY(30px);transition:opacity .85s var(--ease),transform .85s var(--ease)}
+.rl{opacity:0;transform:translateX(-30px);transition:opacity .85s var(--ease),transform .85s var(--ease)}
+.rs{opacity:0;transform:scale(.95);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.r.on,.rl.on,.rs.on{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}.d5{transition-delay:.4s}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;background:var(--dark);overflow:hidden;padding-top:100px}
+.hero::before{content:'';position:absolute;top:80px;left:52px;width:56px;height:56px;border-top:1px solid rgba(201,149,42,.35);border-left:1px solid rgba(201,149,42,.35);pointer-events:none;opacity:0;animation:ldUp .6s var(--ease) 1.8s both}
+.hero::after{content:'';position:absolute;bottom:80px;right:52%;width:40px;height:40px;border-bottom:1px solid rgba(201,149,42,.2);border-right:1px solid rgba(201,149,42,.2);pointer-events:none;opacity:0;animation:ldUp .6s var(--ease) 2s both}
+.hero-mosaic{position:absolute;top:0;right:0;width:52%;height:100%;display:grid;gap:2px;pointer-events:none;opacity:0;animation:mosaicIn 1.2s var(--ease) 1.4s both;will-change:transform;transition:transform .4s ease}
+@keyframes mosaicIn{to{opacity:1}}
+.sq{background:#080c12}.sq.m{background:#111820}.sq.l{background:#1a2330}.sq.g{background:rgba(201,149,42,.06)}.sq.gg{background:rgba(201,149,42,.11)}.sq.w{background:rgba(255,255,255,.02)}
+.hero-grad{position:absolute;top:0;left:0;width:60%;height:100%;background:linear-gradient(90deg,var(--dark) 55%,transparent 100%);pointer-events:none;z-index:1}
+.hero-content{position:relative;z-index:3;padding:0 64px;max-width:740px}
+.h-tag{display:flex;align-items:center;gap:14px;margin-bottom:34px;opacity:0;animation:ldUp .8s var(--ease) .5s both}
+.h-tag-line{width:0;height:1px;background:var(--gold);animation:tagGrow .6s var(--ease) .8s both;flex-shrink:0}
+@keyframes tagGrow{to{width:40px}}
+.h-tag span{font-family:var(--caps);font-size:10px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold)}
+.hero-h1{font-family:var(--serif);font-size:clamp(42px,5.2vw,76px);font-weight:700;color:var(--white);line-height:1.07;margin-bottom:30px;opacity:0;animation:ldUp 1s var(--ease) .65s both}
+.hero-h1 em{font-style:italic;color:var(--gold)}
+.hero-desc{font-size:16px;line-height:1.82;color:rgba(255,255,255,.52);margin-bottom:46px;max-width:560px;opacity:0;animation:ldUp .9s var(--ease) .82s both}
+.hero-btns{display:flex;gap:16px;flex-wrap:wrap;opacity:0;animation:ldUp .8s var(--ease) .98s both}
+.hero-scroll{position:absolute;bottom:38px;left:64px;display:flex;align-items:center;gap:14px;opacity:0;animation:ldUp .7s var(--ease) 1.5s both;z-index:3}
+.hero-scroll-track{width:44px;height:1px;background:rgba(255,255,255,.15);overflow:hidden;position:relative}
+.hero-scroll-track::after{content:'';position:absolute;inset:0;background:var(--gold);transform:translateX(-100%);animation:scrollSlide 2.2s ease 2s infinite}
+@keyframes scrollSlide{0%{transform:translateX(-100%)}50%{transform:translateX(0)}100%{transform:translateX(100%)}opacity:0}
+.hero-scroll span{font-family:var(--caps);font-size:9px;letter-spacing:2px;color:rgba(255,255,255,.22);text-transform:uppercase}
+
+/* BUTTONS */
+.btn-p{background:var(--gold);color:var(--dark);font-family:var(--caps);font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:17px 38px;border:none;cursor:pointer;text-decoration:none;display:inline-block;position:relative;overflow:hidden;transition:transform .3s var(--ease),box-shadow .3s}
+.btn-p::before{content:'';position:absolute;inset:0;background:var(--dark);transform:translateY(101%);transition:transform .35s var(--ease)}
+.btn-txt{position:relative;z-index:1;transition:color .3s;display:inline-block}
+.btn-p:hover::before{transform:translateY(0)}
+.btn-p:hover .btn-txt{color:var(--gold)}
+.btn-p:hover{transform:translateY(-3px);box-shadow:0 10px 36px rgba(201,149,42,.28)}
+.btn-o{background:transparent;color:rgba(255,255,255,.75);font-family:var(--caps);font-size:11px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;padding:17px 38px;border:1px solid rgba(255,255,255,.2);cursor:pointer;text-decoration:none;display:inline-block;transition:all .3s var(--ease)}
+.btn-o:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-3px)}
+
+/* TICKER */
+.ticker{background:var(--gold);padding:14px 0;overflow:hidden;white-space:nowrap;position:relative;z-index:2}
+.ticker-inner{display:inline-flex;animation:tick 22s linear infinite}
+.ticker-inner span{font-family:var(--caps);font-size:10px;font-weight:700;letter-spacing:2.5px;color:var(--dark);padding:0 28px;text-transform:uppercase}
+.tick-dot{opacity:.4;font-size:8px}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* STATS */
+.stats-bar{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.stat{background:var(--cream-light);padding:38px 44px;position:relative;overflow:hidden;box-shadow:0 4px 40px rgba(0,0,0,.07)}
+.stat::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold-light));transition:width 1.2s var(--ease)}
+.stat.on::after{width:100%}
+.stat-lbl{font-family:var(--caps);font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.stat-val{font-family:var(--serif);font-size:52px;font-weight:700;color:var(--dark);line-height:1;margin-bottom:8px}
+.stat-txt{font-size:13px;color:var(--muted);line-height:1.55}
+
+/* SECTION */
+.sec-tag{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.sec-tag::before{content:'';display:block;width:30px;height:1px;background:var(--gold);flex-shrink:0}
+.sec-tag span{font-family:var(--caps);font-size:10px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold)}
+.sec-h2{font-family:var(--serif);font-size:clamp(30px,3.2vw,52px);font-weight:700;color:var(--dark);line-height:1.13}
+.sec-h2 em{font-style:italic;color:var(--gold)}
+.sec-p{font-size:15px;line-height:1.82;color:var(--muted)}
+
+/* WHAT */
+.what{padding:128px 64px 110px;background:var(--cream-light)}
+.what-wrap{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:center}
+.what-left .sec-p{margin:22px 0 38px}
+.what-cards{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+.wcard{background:var(--white);padding:34px;border:1px solid rgba(0,0,0,.055);transition:all .42s var(--ease);cursor:default;position:relative;overflow:hidden;transform-style:preserve-3d}
+.wcard::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold-light));transform:scaleX(0);transform-origin:left;transition:transform .42s var(--ease)}
+.wcard:hover{background:var(--dark);transform:translateY(-7px);box-shadow:0 22px 64px rgba(0,0,0,.18)}
+.wcard:hover::after{transform:scaleX(1)}
+.wcard-num{font-family:var(--caps);font-size:10px;letter-spacing:1px;color:rgba(201,149,42,.35);margin-bottom:16px}
+.wcard-ico{width:44px;height:44px;background:var(--cream);display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:16px;transition:background .42s}
+.wcard:hover .wcard-ico{background:rgba(201,149,42,.15)}
+.wcard-t{font-family:var(--serif);font-size:16px;font-weight:700;color:var(--dark);margin-bottom:7px;transition:color .42s}
+.wcard:hover .wcard-t{color:var(--white)}
+.wcard-a{font-family:var(--caps);font-size:10px;font-weight:700;color:var(--gold);margin-bottom:10px;letter-spacing:.5px}
+.wcard-d{font-size:13px;line-height:1.68;color:var(--muted);transition:color .42s}
+.wcard:hover .wcard-d{color:rgba(255,255,255,.48)}
+
+/* CALC */
+.calc{padding:110px 64px;background:var(--dark);position:relative;overflow:hidden}
+.calc-grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(201,149,42,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(201,149,42,.035) 1px,transparent 1px);background-size:64px 64px;pointer-events:none}
+.calc-mosaic{position:absolute;top:0;right:0;width:25%;height:100%;display:grid;gap:2px;opacity:.07;pointer-events:none}
+.calc-inner{display:grid;grid-template-columns:1fr 1fr;gap:72px;position:relative;z-index:2;max-width:1200px;margin:0 auto}
+.calc-left .sec-p{color:rgba(255,255,255,.42);margin:18px 0 28px}
+.calc-form{background:rgba(255,255,255,.03);border:1px solid rgba(201,149,42,.18);padding:46px;backdrop-filter:blur(8px)}
+.flbl{font-family:var(--caps);font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:10px;display:block}
+.fsel,.finp{width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);color:var(--white);font-family:var(--sans);font-size:14px;padding:14px 18px;outline:none;transition:border-color .3s,background .3s;margin-bottom:22px;appearance:none;-webkit-appearance:none}
+.fsel:focus,.finp:focus{border-color:var(--gold);background:rgba(201,149,42,.04)}
+.fsel option{background:#0d1117;color:var(--white)}
+.rng-val{font-family:var(--serif);font-size:28px;font-weight:700;color:var(--gold);margin-bottom:12px;line-height:1}
+input[type=range]{width:100%;-webkit-appearance:none;height:2px;background:linear-gradient(90deg,var(--gold) var(--pct,16%),rgba(255,255,255,.1) var(--pct,16%));outline:none;cursor:pointer;margin-bottom:24px;display:block}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;background:var(--gold);border-radius:50%;cursor:pointer;box-shadow:0 0 0 5px rgba(201,149,42,.18),0 0 0 1px var(--gold);transition:transform .2s}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.2)}
+.result-box{background:rgba(201,149,42,.07);border:1px solid rgba(201,149,42,.25);padding:32px;margin-top:8px;display:none;animation:resIn .5s var(--ease) both}
+@keyframes resIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.res-lbl{font-family:var(--caps);font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,.28);margin-bottom:12px}
+.res-amt{font-family:var(--serif);font-size:48px;font-weight:700;color:var(--gold);line-height:1;margin-bottom:10px}
+.res-note{font-size:13px;color:rgba(255,255,255,.32);margin-bottom:22px;line-height:1.65}
+.res-bd{border-top:1px solid rgba(255,255,255,.06);padding-top:18px;margin-bottom:22px}
+.bd-row{display:flex;justify-content:space-between;margin-bottom:10px;align-items:baseline}
+.bd-row span:first-child{font-size:13px;color:rgba(255,255,255,.38)}
+.bd-row span:last-child{font-size:14px;font-weight:600;color:rgba(255,255,255,.82)}
+
+/* HOW */
+.how{padding:128px 64px;background:var(--cream-light);position:relative}
+.how::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(201,149,42,.2),transparent)}
+.how-hd{max-width:580px;margin:0 auto 76px;text-align:center}
+.how-hd .sec-tag{justify-content:center}
+.how-hd .sec-tag::before{display:none}
+.how-hd .sec-p{margin-top:16px}
+.how-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:3px}
+.hstep{background:var(--white);padding:46px 34px;border:1px solid rgba(0,0,0,.055);transition:all .42s var(--ease);position:relative;overflow:hidden;cursor:default}
+.hstep::before{content:'';position:absolute;inset:0;background:var(--dark);transform:translateY(101%);transition:transform .42s var(--ease)}
+.hstep-dot{position:absolute;top:28px;right:28px;width:8px;height:8px;border-radius:50%;background:var(--cream2);transition:background .42s}
+.hstep:hover .hstep-dot{background:var(--gold)}
+.hstep:hover::before{transform:translateY(0)}
+.hstep-in{position:relative;z-index:1}
+.hstep-n{font-family:var(--serif);font-size:68px;font-weight:900;color:rgba(0,0,0,.04);line-height:1;margin-bottom:24px;display:block;transition:color .42s}
+.hstep:hover .hstep-n{color:rgba(201,149,42,.1)}
+.hstep-tag{font-family:var(--caps);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:14px;display:block}
+.hstep-t{font-family:var(--serif);font-size:19px;font-weight:700;color:var(--dark);margin-bottom:14px;transition:color .42s;line-height:1.25}
+.hstep:hover .hstep-t{color:var(--white)}
+.hstep-d{font-size:13px;line-height:1.72;color:var(--muted);transition:color .42s}
+.hstep:hover .hstep-d{color:rgba(255,255,255,.48)}
+
+/* ABOUT */
+.about{padding:128px 64px;background:var(--cream)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:center;max-width:1280px;margin:0 auto}
+.photo-wrap{position:relative;align-self:start}
+.photo-ph{width:100%;aspect-ratio:4/5;background:linear-gradient(155deg,#0d1117,#141e2e 60%,#1a2535);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.photo-ph::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(201,149,42,.022) 0,rgba(201,149,42,.022) 1px,transparent 1px,transparent 26px),repeating-linear-gradient(-45deg,rgba(201,149,42,.012) 0,rgba(201,149,42,.012) 1px,transparent 1px,transparent 26px)}
+.photo-ph-ico{font-size:72px;opacity:.09;position:relative;z-index:1}
+.photo-ph-txt{position:absolute;bottom:24px;left:0;right:0;text-align:center;font-family:var(--caps);font-size:9px;letter-spacing:3px;color:rgba(255,255,255,.14);text-transform:uppercase;z-index:2}
+.deco-tl{position:absolute;top:-14px;left:-14px;width:60px;height:60px;border-top:1px solid rgba(201,149,42,.45);border-left:1px solid rgba(201,149,42,.45);pointer-events:none}
+.deco-br{position:absolute;bottom:-18px;right:-18px;width:96px;height:96px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px;z-index:2;pointer-events:none}
+.dg{background:var(--gold)}.dg.dk{background:var(--dark)}.dg.cr{background:var(--cream2)}
+.pull-q{position:absolute;bottom:-22px;left:-22px;background:var(--dark);padding:26px 30px;max-width:255px;z-index:3}
+.pq-mark{font-family:var(--serif);font-size:52px;color:var(--gold);line-height:.55;opacity:.28;margin-bottom:14px;display:block}
+.pq-t{font-family:var(--serif);font-size:14px;font-style:italic;color:rgba(255,255,255,.88);line-height:1.65;margin-bottom:14px}
+.pq-n{font-family:var(--caps);font-size:9px;letter-spacing:2px;color:var(--gold);text-transform:uppercase}
+.about-right .sec-h2{margin-bottom:26px}
+.about-right .sec-p{margin-bottom:20px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:38px}
+.fact{background:var(--cream-light);padding:24px;display:flex;gap:14px;align-items:flex-start;border:1px solid rgba(0,0,0,.04);transition:background .3s}
+.fact:hover{background:var(--white)}
+.fact-ic{width:36px;height:36px;background:var(--cream2);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px}
+.fact-tx{font-size:13px;line-height:1.5;color:var(--muted)}
+.fact-tx strong{display:block;font-family:var(--caps);font-size:9px;letter-spacing:1.5px;color:var(--dark);font-weight:700;margin-bottom:4px;text-transform:uppercase}
+
+/* CASES */
+.cases{padding:128px 64px;background:var(--cream-light)}
+.cases-inner{max-width:1280px;margin:0 auto}
+.cases-hd{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;margin-bottom:56px}
+.cases-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.ccase{background:var(--white);padding:40px 36px;border:1px solid rgba(0,0,0,.055);position:relative;overflow:hidden;transition:all .42s var(--ease);transform-style:preserve-3d}
+.ccase::before{content:'';position:absolute;top:0;left:0;width:3px;height:0;background:linear-gradient(to bottom,var(--gold-light),var(--gold));transition:height .55s var(--ease)}
+.ccase:hover::before{height:100%}
+.ccase:hover{transform:translateY(-7px);box-shadow:0 26px 64px rgba(0,0,0,.1)}
+.ctype{font-family:var(--caps);font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);margin-bottom:22px}
+.ctitle{font-family:var(--serif);font-size:21px;font-weight:700;color:var(--dark);margin-bottom:16px;line-height:1.28}
+.cdesc{font-size:13px;line-height:1.72;color:var(--muted);margin-bottom:28px}
+.cres{padding-top:20px;border-top:1px solid var(--cream2);display:flex;align-items:center;justify-content:space-between}
+.camt{font-family:var(--serif);font-size:30px;font-weight:700;color:var(--dark)}
+.cwin{font-family:var(--caps);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);background:rgba(201,149,42,.1);padding:6px 15px}
+
+/* FAQ */
+.faq{padding:128px 64px;background:var(--dark);position:relative;overflow:hidden}
+.faq::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(201,149,42,.2),transparent)}
+.faq-glow{position:absolute;top:50%;right:-80px;width:480px;height:480px;background:radial-gradient(circle,rgba(201,149,42,.055) 0%,transparent 70%);transform:translateY(-50%);pointer-events:none}
+.faq-inner{display:grid;grid-template-columns:1fr 1fr;gap:96px;max-width:1200px;margin:0 auto;position:relative;z-index:1}
+.faq-left .sec-h2{color:var(--white);margin-bottom:20px}
+.faq-left .sec-p{color:rgba(255,255,255,.42);margin-bottom:38px}
+.fstat{background:rgba(201,149,42,.07);border:1px solid rgba(201,149,42,.17);padding:28px 30px;margin-bottom:3px;transition:background .3s}
+.fstat:hover{background:rgba(201,149,42,.1)}
+.fstat-n{font-family:var(--serif);font-size:40px;font-weight:700;color:var(--gold)}
+.fstat-t{font-size:13px;color:rgba(255,255,255,.38);margin-top:6px;line-height:1.58}
+.faq-item{border-bottom:1px solid rgba(255,255,255,.06)}
+.faq-btn{width:100%;background:none;border:none;text-align:left;cursor:pointer;padding:25px 0;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.faq-qt{font-family:var(--serif);font-size:17px;font-weight:600;color:rgba(255,255,255,.82);line-height:1.4;text-align:left;transition:color .3s}
+.faq-btn:hover .faq-qt{color:var(--white)}
+.faq-arr{width:32px;height:32px;min-width:32px;border:1px solid rgba(201,149,42,.25);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:22px;font-weight:300;transition:all .38s var(--ease);line-height:1;flex-shrink:0}
+.faq-item.open .faq-arr{transform:rotate(45deg);background:var(--gold);color:var(--dark);border-color:var(--gold)}
+.faq-ans{max-height:0;overflow:hidden;transition:max-height .45s var(--ease)}
+.faq-item.open .faq-ans{max-height:320px}
+.faq-ans p{font-size:14px;line-height:1.82;color:rgba(255,255,255,.42);padding-bottom:25px}
+
+/* CTA */
+.cta{padding:128px 64px;background:var(--cream-light)}
+.cta-box{background:var(--dark);padding:96px;display:grid;grid-template-columns:1fr 1fr;gap:96px;align-items:start;position:relative;overflow:hidden;max-width:1280px;margin:0 auto}
+.cta-mo{position:absolute;top:0;right:0;width:32%;height:100%;display:grid;gap:2px;opacity:.045;pointer-events:none}
+.cta-mo .sq{background:var(--gold)}.cta-mo .sq.dk{background:transparent}
+.cta-l{position:relative;z-index:2}
+.cta-l .sec-h2{color:var(--white);margin-bottom:18px}
+.cta-l .sec-p{color:rgba(255,255,255,.42);margin-bottom:34px}
+.promises{display:flex;flex-direction:column;gap:14px}
+.pr{display:flex;align-items:flex-start;gap:14px;font-size:14px;color:rgba(255,255,255,.58);line-height:1.55}
+.pr-check{width:22px;height:22px;min-width:22px;background:rgba(201,149,42,.1);border:1px solid rgba(201,149,42,.32);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:10px;font-weight:700;flex-shrink:0;margin-top:1px}
+.cta-r{position:relative;z-index:2}
+.cta-r-t{font-family:var(--serif);font-size:25px;font-weight:700;color:var(--white);margin-bottom:26px;line-height:1.2}
+.cinp{width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);color:var(--white);font-family:var(--sans);font-size:14px;padding:16px 20px;margin-bottom:10px;outline:none;transition:border-color .3s,background .3s}
+.cinp:focus{border-color:var(--gold);background:rgba(201,149,42,.04)}
+.cinp::placeholder{color:rgba(255,255,255,.22)}
+textarea.cinp{resize:none;height:100px;margin-bottom:18px}
+.btn-sub{width:100%;background:var(--gold);color:var(--dark);font-family:var(--caps);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:18px;border:none;cursor:pointer;transition:all .3s var(--ease);position:relative;overflow:hidden}
+.btn-sub::before{content:'';position:absolute;inset:0;background:rgba(255,255,255,.12);transform:translateX(-100%);transition:transform .35s}
+.btn-sub:hover::before{transform:translateX(0)}
+.btn-sub:hover{box-shadow:0 10px 36px rgba(201,149,42,.32);transform:translateY(-2px)}
+.form-note{font-size:11px;color:rgba(255,255,255,.18);text-align:center;margin-top:14px;line-height:1.65}
+
+/* FOOTER */
+footer{background:#050810;padding:42px 64px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(201,149,42,.1)}
+.f-logo{font-family:var(--serif);font-size:18px;color:var(--white);text-decoration:none}
+.f-logo em{color:var(--gold);font-style:normal}
+.f-copy{font-size:12px;color:rgba(255,255,255,.22);text-align:center;line-height:1.85}
+.f-cont a{display:block;font-size:13px;color:rgba(255,255,255,.38);text-decoration:none;text-align:right;transition:color .3s;line-height:2.1}
+.f-cont a:hover{color:var(--gold)}
+
+/* SHAKE */
+@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+
+/* RESPONSIVE */
+@media(max-width:1100px){
+  nav,nav.sc{padding:14px 24px}
+  .nav-links{display:none}
+  .hero-content{padding:0 24px}
+  .hero-scroll{left:24px}
+  .hero::before,.hero::after{display:none}
+  .stats-bar{grid-template-columns:1fr 1fr}
+  .what,.calc,.how,.about,.cases,.faq,.cta{padding:80px 24px}
+  .what-wrap,.calc-inner,.about-grid,.faq-inner{grid-template-columns:1fr;gap:52px}
+  .how-steps{grid-template-columns:1fr 1fr}
+  .cases-hd,.cases-grid{grid-template-columns:1fr}
+  .cta-box{grid-template-columns:1fr;padding:48px 32px;gap:48px}
+  footer{flex-direction:column;gap:18px;padding:32px 24px;text-align:center}
+  .f-cont a{text-align:center}
+  .pull-q{position:static;margin-top:24px;max-width:100%}
+  .deco-br,.deco-tl{display:none}
+}
+@media(max-width:640px){
+  .stats-bar,.what-cards,.how-steps,.facts{grid-template-columns:1fr}
+  .ticker-inner span{padding:0 18px}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="ld-eyebrow">Арбитражный юрист</div>
+  <div class="ld-logo">А.<em>Юрист</em></div>
+  <div class="ld-track"><div class="ld-fill"></div></div>
+</div>
+
+<!-- PROGRESS -->
+<div id="progress"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">А.<em>Юрист</em></a>
+  <ul class="nav-links">
+    <li><a href="#what">Что взыскать</a></li>
+    <li><a href="#calc">Калькулятор</a></li>
+    <li><a href="#how">Как работаем</a></li>
+    <li><a href="#about">Обо мне</a></li>
+    <li><a href="#cases">Дела</a></li>
+    <li><a href="#faq">Вопросы</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta"><span class="nav-cta-txt">Бесплатный разбор</span></a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-mosaic" id="heroMosaic"></div>
+  <div class="hero-grad"></div>
+  <div class="hero-content">
+    <div class="h-tag">
+      <div class="h-tag-line"></div>
+      <span>Арбитражный юрист — споры с застройщиком</span>
+    </div>
+    <h1 class="hero-h1">Застройщик нарушил условия?<br><em>Взыщем всё,</em><br>что вам положено</h1>
+    <p class="hero-desc">Просрочка сдачи, дефекты при приёмке, недобор площади — ваше право требовать компенсацию. Более 300 выигранных дел. 200 миллионов рублей вернули клиентам.</p>
+    <div class="hero-btns">
+      <a href="#calc" class="btn-p"><span class="btn-txt">Рассчитать компенсацию</span></a>
+      <a href="#how" class="btn-o">Как это работает</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="hero-scroll-track"></div>
+    <span>Листайте вниз</span>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-inner">
+    <span>300+ выигранных дел</span><span class="tick-dot">◆</span>
+    <span>200 миллионов рублей взыскано</span><span class="tick-dot">◆</span>
+    <span>С 2014 года</span><span class="tick-dot">◆</span>
+    <span>Только споры с застройщиками</span><span class="tick-dot">◆</span>
+    <span>Оплата — % от результата</span><span class="tick-dot">◆</span>
+    <span>300+ выигранных дел</span><span class="tick-dot">◆</span>
+    <span>200 миллионов рублей взыскано</span><span class="tick-dot">◆</span>
+    <span>С 2014 года</span><span class="tick-dot">◆</span>
+    <span>Только споры с застройщиками</span><span class="tick-dot">◆</span>
+    <span>Оплата — % от результата</span><span class="tick-dot">◆</span>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat r">
+    <div class="stat-lbl">Выигранных дел</div>
+    <div class="stat-val" data-count="300" data-suffix="+">300+</div>
+    <div class="stat-txt">По всем категориям споров с застройщиками</div>
+  </div>
+  <div class="stat r d2">
+    <div class="stat-lbl">Взыскано средств</div>
+    <div class="stat-val" data-count="200" data-suffix="М ₽">200М ₽</div>
+    <div class="stat-txt">Возвращено клиентам через арбитражный суд</div>
+  </div>
+  <div class="stat r d3">
+    <div class="stat-lbl">В практике с</div>
+    <div class="stat-val" data-count="2014" data-suffix="">2014</div>
+    <div class="stat-txt">ВГУ — Юриспруденция. Только застройщики.</div>
+  </div>
+</div>
+
+<!-- WHAT -->
+<section class="what" id="what">
+  <div class="what-wrap">
+    <div class="rl">
+      <div class="sec-tag"><span>Ваши права</span></div>
+      <h2 class="sec-h2">Что вы можете <em>взыскать</em> с застройщика</h2>
+      <p class="sec-p" style="margin:22px 0 38px">Большинство не знают: закон обязывает застройщика заплатить не только неустойку, но и штраф, и компенсацию морального вреда. Реальные суммы часто в 2–3 раза выше, чем предлагает застройщик на мировой.</p>
+      <a href="#calc" class="btn-p"><span class="btn-txt">Посчитать мою сумму →</span></a>
+    </div>
+    <div class="what-cards">
+      <div class="wcard r d1">
+        <div class="wcard-num">— 01</div>
+        <div class="wcard-ico">⚖️</div>
+        <div class="wcard-t">Неустойка за просрочку</div>
+        <div class="wcard-a">До 500 000 ₽ и выше</div>
+        <div class="wcard-d">1/150 ставки ЦБ от цены квартиры за каждый день просрочки. Начисляется по закону автоматически.</div>
+      </div>
+      <div class="wcard r d2">
+        <div class="wcard-num">— 02</div>
+        <div class="wcard-ico">🔨</div>
+        <div class="wcard-t">Компенсация дефектов</div>
+        <div class="wcard-a">До 300 000 ₽ и выше</div>
+        <div class="wcard-d">Полная стоимость устранения недостатков по независимой экспертизе. Платит застройщик.</div>
+      </div>
+      <div class="wcard r d3">
+        <div class="wcard-num">— 03</div>
+        <div class="wcard-ico">📜</div>
+        <div class="wcard-t">Штраф по ЗоЗПП</div>
+        <div class="wcard-a">+50% от суммы</div>
+        <div class="wcard-d">Суд добавляет 50% штрафа за отказ застройщика платить добровольно. Автоматически.</div>
+      </div>
+      <div class="wcard r d4">
+        <div class="wcard-num">— 04</div>
+        <div class="wcard-ico">🧠</div>
+        <div class="wcard-t">Моральный вред</div>
+        <div class="wcard-a">20 000 — 100 000 ₽</div>
+        <div class="wcard-d">Ваши нервы, время, сорванные планы — это деньги, которые суд присуждает отдельно.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CALC -->
+<section class="calc" id="calc">
+  <div class="calc-grid-bg"></div>
+  <div class="calc-mosaic" id="calcMosaic"></div>
+  <div class="calc-inner">
+    <div class="rl">
+      <div class="sec-tag"><span>Калькулятор</span></div>
+      <h2 class="sec-h2" style="color:var(--white)">Посчитайте компенсацию <em>прямо сейчас</em></h2>
+      <p class="sec-p" style="color:rgba(255,255,255,.42);margin:18px 0 28px">Укажите параметры — получите предварительный расчёт за 30 секунд. Бесплатно. Точная сумма — на личном разборе.</p>
+      <div class="result-box" id="resBox">
+        <div class="res-lbl">Ориентировочная сумма к взысканию</div>
+        <div class="res-amt" id="resAmt">0 ₽</div>
+        <div class="res-note">Реальная сумма может быть выше — зависит от региона и судьи. Уточним на разборе бесплатно.</div>
+        <div class="res-bd" id="resBd"></div>
+        <a href="#contact" class="btn-p" style="display:block;text-align:center"><span class="btn-txt">Получить точный расчёт бесплатно →</span></a>
+      </div>
+    </div>
+    <div class="calc-form r d2">
+      <label class="flbl">Что произошло?</label>
+      <select class="fsel" id="vtype" onchange="toggleFields()">
+        <option value="">Выберите нарушение</option>
+        <option value="delay">Застройщик сдал позже срока</option>
+        <option value="defects">Нашёл дефекты при приёмке</option>
+        <option value="area">Площадь оказалась меньше</option>
+        <option value="multi">Несколько нарушений сразу</option>
+      </select>
+      <label class="flbl">Стоимость квартиры по ДДУ</label>
+      <div class="rng-val" id="priceDisp">5 000 000 ₽</div>
+      <input type="range" id="priceRng" min="1000000" max="30000000" step="100000" value="5000000" oninput="updPrice()">
+      <div id="daysWrap" style="display:none">
+        <label class="flbl">Просрочка (в днях)</label>
+        <input type="number" class="finp" id="daysInp" placeholder="Например: 180" min="1">
+      </div>
+      <div id="defWrap" style="display:none">
+        <label class="flbl">Сумма дефектов по смете (₽)</label>
+        <input type="number" class="finp" id="defInp" placeholder="Например: 200000">
+      </div>
+      <div id="areaWrap" style="display:none">
+        <label class="flbl">Недобор площади (м²)</label>
+        <input type="number" class="finp" id="areaInp" placeholder="Например: 2.3" step="0.1">
+      </div>
+      <button class="btn-p" style="width:100%;text-align:center" onclick="doCalc()"><span class="btn-txt">Рассчитать компенсацию →</span></button>
+      <p style="font-size:11px;color:rgba(255,255,255,.18);text-align:center;margin-top:14px;line-height:1.65">Расчёт предварительный. Точная сумма определяется судом с учётом обстоятельств дела.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section class="how" id="how">
+  <div class="how-hd r">
+    <div class="sec-tag"><span>Процесс работы</span></div>
+    <h2 class="sec-h2">Как это <em>работает</em></h2>
+    <p class="sec-p" style="margin-top:16px">Вы платите только когда мы выиграли. До этого — вы ничего не теряете.</p>
+  </div>
+  <div class="how-steps">
+    <div class="hstep r d1">
+      <div class="hstep-dot"></div>
+      <div class="hstep-in">
+        <span class="hstep-n">01</span>
+        <span class="hstep-tag">Бесплатно · 30–45 мин</span>
+        <div class="hstep-t">Бесплатный разбор</div>
+        <div class="hstep-d">Анализирую ваш ДДУ, нарушения и рассчитываю точную сумму. Честно скажу — есть ли смысл идти в суд. Без обязательств.</div>
+      </div>
+    </div>
+    <div class="hstep r d2">
+      <div class="hstep-dot"></div>
+      <div class="hstep-in">
+        <span class="hstep-n">02</span>
+        <span class="hstep-tag">Договор · % от результата</span>
+        <div class="hstep-t">Подписываем договор</div>
+        <div class="hstep-d">Работаю за процент от взысканной суммы. Не выигрываем — не платите ничего. Мои интересы совпадают с вашими.</div>
+      </div>
+    </div>
+    <div class="hstep r d3">
+      <div class="hstep-dot"></div>
+      <div class="hstep-in">
+        <span class="hstep-n">03</span>
+        <span class="hstep-tag">4–8 месяцев · Вы в стороне</span>
+        <div class="hstep-t">Претензия и суд</div>
+        <div class="hstep-d">Готовлю все документы, подаю претензию, веду дело в суде. Вы приходите только при крайней необходимости.</div>
+      </div>
+    </div>
+    <div class="hstep r d4">
+      <div class="hstep-dot"></div>
+      <div class="hstep-in">
+        <span class="hstep-n">04</span>
+        <span class="hstep-tag">Деньги на вашем счёте</span>
+        <div class="hstep-t">Получаете деньги</div>
+        <div class="hstep-d">Суд выносит решение. Взыскиваем через приставов или напрямую со счетов застройщика. Деньги на вашем счёте.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-grid">
+    <div class="rl">
+      <div class="photo-wrap">
+        <div class="deco-tl"></div>
+        <div class="photo-ph">
+          <div class="photo-ph-ico">👤</div>
+          <div class="photo-ph-txt">Фото юриста</div>
+        </div>
+        <div class="deco-br">
+          <div class="dg"></div><div class="dg dk"></div><div class="dg"></div>
+          <div class="dg dk"></div><div class="dg cr"></div><div class="dg dk"></div>
+          <div class="dg"></div><div class="dg dk"></div><div class="dg"></div>
+        </div>
+        <div class="pull-q">
+          <span class="pq-mark">"</span>
+          <div class="pq-t">Моя цель — обязать застройщика оправдать стоимость вашей квартиры</div>
+          <div class="pq-n">Арбитражный юрист · с 2014 года</div>
+        </div>
+      </div>
+    </div>
+    <div class="r d2">
+      <div class="sec-tag"><span>Кто ведёт ваше дело</span></div>
+      <h2 class="sec-h2" style="margin-bottom:26px">Опытный. <em>Проверенный.</em> Специализированный.</h2>
+      <p class="sec-p" style="margin-bottom:20px">Занимаюсь спорами с застройщиками с 2014 года — сразу после окончания Воронежского государственного университета по специальности «Юриспруденция».</p>
+      <p class="sec-p" style="margin-bottom:20px">Не берусь за всё подряд. Только застройщики. Только взыскание. Это значит — знаю каждую их тактику затягивания, каждый аргумент их юристов и каждый прецедент в арбитражных судах.</p>
+      <p class="sec-p">Мир меняется. Люди становятся увереннее в своих правах. Мои клиенты не просят — они требуют. И получают.</p>
+      <div class="facts">
+        <div class="fact"><div class="fact-ic">🎓</div><div class="fact-tx"><strong>Образование</strong>ВГУ, Юриспруденция, 2014 год</div></div>
+        <div class="fact"><div class="fact-ic">⚖️</div><div class="fact-tx"><strong>Специализация</strong>Только споры с застройщиками</div></div>
+        <div class="fact"><div class="fact-ic">🏆</div><div class="fact-tx"><strong>Результат</strong>300+ выигранных дел</div></div>
+        <div class="fact"><div class="fact-ic">💰</div><div class="fact-tx"><strong>Взыскано</strong>Более 200 млн рублей</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASES -->
+<section class="cases" id="cases">
+  <div class="cases-inner">
+    <div class="cases-hd">
+      <div class="rl">
+        <div class="sec-tag"><span>Реальные дела</span></div>
+        <h2 class="sec-h2">Результаты, <em>которые говорят</em> сами за себя</h2>
+      </div>
+      <p class="sec-p r d2">Все дела реальные. Суммы — итоговые с учётом штрафа и компенсации морального вреда. Данные клиентов анонимизированы.</p>
+    </div>
+    <div class="cases-grid">
+      <div class="ccase r d1">
+        <div class="ctype">Просрочка сдачи</div>
+        <div class="ctitle">Квартира задержана на 14 месяцев</div>
+        <div class="cdesc">Застройщик сдал дом на 14 месяцев позже срока по ДДУ. После отказа платить добровольно — подали в суд. Неустойка + штраф 50% + моральный вред.</div>
+        <div class="cres"><div class="camt">780 000 ₽</div><div class="cwin">Победа</div></div>
+      </div>
+      <div class="ccase r d2">
+        <div class="ctype">Дефекты при приёмке</div>
+        <div class="ctitle">47 позиций по акту дефектов</div>
+        <div class="cdesc">При приёмке обнаружили 47 нарушений: кривые стены, промерзание, сырость, не работала вентиляция. Застройщик отказался устранять.</div>
+        <div class="cres"><div class="camt">340 000 ₽</div><div class="cwin">Победа</div></div>
+      </div>
+      <div class="ccase r d3">
+        <div class="ctype">Недобор площади</div>
+        <div class="ctitle">Квартира оказалась меньше на 2,3 м²</div>
+        <div class="cdesc">Реальная площадь на 2,3 м² меньше проектной. Клиент переплатил за воздух. Взыскали разницу + неустойку + штраф 50%.</div>
+        <div class="cres"><div class="camt">210 000 ₽</div><div class="cwin">Победа</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="faq-glow"></div>
+  <div class="faq-inner">
+    <div class="rl">
+      <div class="sec-tag"><span>Частые вопросы</span></div>
+      <h2 class="sec-h2" style="color:var(--white);margin-bottom:20px">Отвечаю на то, <em>что важно</em> знать</h2>
+      <p class="sec-p" style="color:rgba(255,255,255,.42);margin-bottom:38px">Большинство не идут за компенсацией из-за сомнений и страхов. Давайте разберём их честно.</p>
+      <div class="fstat r d2"><div class="fstat-n">97%</div><div class="fstat-t">дел завершаются победой при грамотно собранной доказательной базе</div></div>
+      <div class="fstat r d3"><div class="fstat-n">4–8 мес</div><div class="fstat-t">средний срок от подачи иска до получения денег на счёт клиента</div></div>
+    </div>
+    <div class="r d2">
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)"><span class="faq-qt">Сколько это стоит?</span><span class="faq-arr">+</span></button>
+        <div class="faq-ans"><p>Первичный разбор вашей ситуации — абсолютно бесплатно. Дальнейшая работа — за процент от взысканной суммы. Не выиграем — не платите ничего. Мои интересы полностью совпадают с вашими.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)"><span class="faq-qt">Сколько займёт суд?</span><span class="faq-arr">+</span></button>
+        <div class="faq-ans"><p>В среднем 4–8 месяцев от подачи иска до получения денег. Стандартный срок для арбитражных споров. Всё это время веду дело сам — ваше участие минимально.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)"><span class="faq-qt">У застройщика сильные юристы — есть ли шанс?</span><span class="faq-arr">+</span></button>
+        <div class="faq-ans"><p>Специализируюсь только на таких делах. Знаю аргументы юристов застройщиков, типовые возражения и как суды на них реагируют. 300+ выигранных дел — не случайность.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)"><span class="faq-qt">Застройщик уже предложил мировую — соглашаться?</span><span class="faq-arr">+</span></button>
+        <div class="faq-ans"><p>Как правило мировое предложение — 30–40% от того, что реально взыскать через суд. Сначала разберём вашу ситуацию, и вы примете взвешенное решение, зная полную картину.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)"><span class="faq-qt">Нет всех документов — не страшно?</span><span class="faq-arr">+</span></button>
+        <div class="faq-ans"><p>ДДУ и акт приёмки — базовый минимум. Остальные документы помогу запросить или восстановить. Это стандартная процедура, с которой сталкиваюсь постоянно.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="contact">
+  <div class="cta-box">
+    <div class="cta-mo" id="ctaMo"></div>
+    <div class="cta-l rl">
+      <div class="sec-tag"><span>Начать сейчас</span></div>
+      <h2 class="sec-h2" style="color:var(--white);margin-bottom:18px">Узнайте, на что <em>вы имеете право</em></h2>
+      <p class="sec-p" style="color:rgba(255,255,255,.42);margin-bottom:34px">Бесплатный разбор вашей ситуации. Без обязательств. Без предоплаты. Скажу честно — есть ли смысл идти в суд и сколько реально можно взыскать.</p>
+      <div class="promises">
+        <div class="pr"><span class="pr-check">✓</span>Отвечаю в течение 2 часов в рабочее время</div>
+        <div class="pr"><span class="pr-check">✓</span>Конфиденциально — данные не передаются третьим лицам</div>
+        <div class="pr"><span class="pr-check">✓</span>Без навязывания — честная оценка без давления</div>
+        <div class="pr"><span class="pr-check">✓</span>Работаю за % от результата — предоплаты нет</div>
+      </div>
+    </div>
+    <div class="cta-r r d2">
+      <div class="cta-r-t">Оставьте заявку</div>
+      <input type="text" class="cinp" placeholder="Ваше имя">
+      <input type="tel" class="cinp" placeholder="Телефон">
+      <textarea class="cinp" placeholder="Кратко — что произошло: просрочка, дефекты, другое..."></textarea>
+      <button class="btn-sub" onclick="handleSubmit(this)">Получить бесплатный разбор</button>
+      <p class="form-note">Нажимая кнопку, вы соглашаетесь на обработку персональных данных</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="f-logo">А.<em>Юрист</em></a>
+  <div class="f-copy">© 2024 · Арбитражный юрист по спорам с застройщиками<br>Воронеж — работаю по всей России</div>
+  <div class="f-cont">
+    <a href="tel:+7XXXXXXXXXX">+7 (XXX) XXX-XX-XX</a>
+    <a href="mailto:info@example.com">info@example.com</a>
+  </div>
+</footer>
+
+<script>
+// LOADER
+window.addEventListener('load', () => {
+  setTimeout(() => document.getElementById('loader').classList.add('gone'), 1900);
+});
+
+// PROGRESS BAR
+const $prog = document.getElementById('progress');
+window.addEventListener('scroll', () => {
+  const h = document.documentElement.scrollHeight - innerHeight;
+  $prog.style.width = (scrollY / h * 100) + '%';
+}, {passive:true});
+
+// NAV SCROLL
+const $nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  $nav.classList.toggle('sc', scrollY > 60);
+}, {passive:true});
+
+// MOSAIC
+function buildMosaic(el, cols, rows) {
+  if (!el) return;
+  el.style.gridTemplateColumns = `repeat(${cols},1fr)`;
+  el.style.gridTemplateRows = `repeat(${rows},1fr)`;
+  const v = ['sq','sq m','sq l','sq g','sq','sq','sq m','sq gg','sq w','sq'];
+  for (let i = 0; i < cols * rows; i++) {
+    const d = document.createElement('div');
+    d.className = v[Math.floor(Math.random() * v.length)];
+    el.appendChild(d);
+  }
+}
+buildMosaic(document.getElementById('heroMosaic'), 13, 20);
+buildMosaic(document.getElementById('calcMosaic'), 5, 14);
+const cm = document.getElementById('ctaMo');
+if (cm) {
+  cm.style.gridTemplateColumns = 'repeat(7,1fr)';
+  cm.style.gridTemplateRows = 'repeat(14,1fr)';
+  for (let i = 0; i < 98; i++) {
+    const d = document.createElement('div');
+    d.className = Math.random() > .35 ? 'sq' : 'sq dk';
+    cm.appendChild(d);
+  }
+}
+
+// HERO PARALLAX
+const heroM = document.getElementById('heroMosaic');
+document.addEventListener('mousemove', e => {
+  if (!heroM) return;
+  const x = (e.clientX / innerWidth - .5) * 18;
+  const y = (e.clientY / innerHeight - .5) * 12;
+  heroM.style.transform = `translate(${x}px,${y}px)`;
+});
+
+// SCROLL REVEAL + COUNTER TRIGGER
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('on');
+    const counter = e.target.querySelector('[data-count]');
+    if (counter) animateCount(counter);
+    obs.unobserve(e.target);
+  });
+}, {threshold: 0.1, rootMargin: '0px 0px -36px 0px'});
+document.querySelectorAll('.r,.rl,.rs,.stat').forEach(el => obs.observe(el));
+
+// COUNTER
+function animateCount(el) {
+  if (el._animated) return;
+  el._animated = true;
+  const target = +el.dataset.count;
+  const suffix = el.dataset.suffix || '';
+  const isYear = target > 1000;
+  const from = isYear ? target - 12 : 0;
+  const dur = isYear ? 700 : 1400;
+  const t0 = performance.now();
+  function tick(now) {
+    const p = Math.min((now - t0) / dur, 1);
+    const e = 1 - Math.pow(1 - p, 3);
+    el.textContent = Math.round(from + (target - from) * e).toLocaleString('ru-RU') + suffix;
+    if (p < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+// RANGE SLIDER FILL
+const $rng = document.getElementById('priceRng');
+function syncRange() {
+  const pct = (+$rng.value - +$rng.min) / (+$rng.max - +$rng.min) * 100;
+  $rng.style.setProperty('--pct', pct.toFixed(1) + '%');
+}
+$rng.addEventListener('input', () => { updPrice(); syncRange(); });
+syncRange();
+function updPrice() {
+  document.getElementById('priceDisp').textContent = fmt(+$rng.value);
+}
+
+// CARD 3D TILT
+document.querySelectorAll('.wcard,.ccase').forEach(c => {
+  c.addEventListener('mousemove', e => {
+    const r = c.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - .5;
+    const y = (e.clientY - r.top) / r.height - .5;
+    c.style.transform = `translateY(-7px) rotateY(${x*7}deg) rotateX(${-y*5}deg)`;
+  });
+  c.addEventListener('mouseleave', () => { c.style.transform = ''; });
+});
+
+// CALC
+function toggleFields() {
+  const t = document.getElementById('vtype').value;
+  document.getElementById('daysWrap').style.display = (t==='delay'||t==='multi') ? 'block' : 'none';
+  document.getElementById('defWrap').style.display  = (t==='defects'||t==='multi') ? 'block' : 'none';
+  document.getElementById('areaWrap').style.display = (t==='area'||t==='multi') ? 'block' : 'none';
+}
+function doCalc() {
+  const type = document.getElementById('vtype').value;
+  if (!type) { shake(document.getElementById('vtype')); return; }
+  const price = +$rng.value;
+  const cb = 0.16;
+  let total = 0, rows = '';
+  const add = (lbl, val) => { total += val; rows += `<div class="bd-row"><span>${lbl}</span><span>${fmt(val)}</span></div>`; };
+  if (type==='delay'||type==='multi') {
+    const d = +document.getElementById('daysInp').value || 0;
+    if (d > 0) { const p = Math.round(price*(cb/150)*d); add(`Неустойка (${d} дн.)`,p); add('Штраф 50% (ЗоЗПП)',Math.round(p*.5)); add('Моральный вред',50000); }
+  }
+  if (type==='defects'||type==='multi') {
+    const def = +document.getElementById('defInp').value || 0;
+    if (def > 0) { add('Устранение дефектов',def); add('Штраф 50%',Math.round(def*.5)); add('Моральный вред',30000); }
+  }
+  if (type==='area'||type==='multi') {
+    const a = +document.getElementById('areaInp').value || 0;
+    if (a > 0) { const rf = Math.round((price/50)*a); add(`Возврат переплаты (${a} м²)`,rf); add('Штраф 50%',Math.round(rf*.5)); add('Моральный вред',20000); }
+  }
+  if (!total) return;
+  document.getElementById('resAmt').textContent = 'от ' + fmt(total);
+  document.getElementById('resBd').innerHTML = rows;
+  const box = document.getElementById('resBox');
+  box.style.display = 'block';
+  setTimeout(() => box.scrollIntoView({behavior:'smooth',block:'nearest'}), 80);
+}
+function shake(el) {
+  el.style.animation = 'shake .4s ease';
+  el.addEventListener('animationend', () => el.style.animation = '', {once:true});
+}
+function fmt(n) { return n.toLocaleString('ru-RU') + ' ₽'; }
+
+// FAQ
+function toggleFaq(btn) {
+  const item = btn.closest('.faq-item');
+  const wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+  if (!wasOpen) item.classList.add('open');
+}
+
+// FORM
+function handleSubmit(btn) {
+  btn.textContent = '✓ Заявка принята — свяжусь в течение 2 часов';
+  btn.style.background = '#1a3d19';
+  btn.style.color = 'rgba(255,255,255,.88)';
+  btn.disabled = true;
+}
+
+// SMOOTH SCROLL
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const h = a.getAttribute('href');
+    if (h === '#') { e.preventDefault(); window.scrollTo({top:0,behavior:'smooth'}); return; }
+    const t = document.querySelector(h);
+    if (t) { e.preventDefault(); t.scrollIntoView({behavior:'smooth'}); }
+  });
+});
+</script>
+</body>
+</html>
